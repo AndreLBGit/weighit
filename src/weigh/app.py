@@ -995,10 +995,15 @@ with st.sidebar:
     # --- CLOSE APPLICATION ---
     if st.button("Close Application", type="secondary", use_container_width=True):
         st.warning("Shutting down...")
-        # Kill all browsers and streamlit
-        os.system("pkill -f chromium")
-        os.system("pkill -f firefox")
-        os.system("pkill -f epiphany")
+        import subprocess
+        # Kill the kiosk browser (non-snap chromium runs under our user, killable).
+        subprocess.run(["pkill", "-9", "-f", "chromium"])
+        subprocess.run(["pkill", "-9", "-f", "epiphany"])
+        for _ in range(40):
+            if subprocess.run(["pgrep", "-f", "chromium"],
+                              stdout=subprocess.DEVNULL).returncode != 0:
+                break
+            time.sleep(0.1)
         os.kill(os.getpid(), signal.SIGTERM)
 
 

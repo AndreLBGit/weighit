@@ -7,8 +7,8 @@ Run this to check if the scale is sending data and on which interface.
 import hid
 import time
 
-VENDOR_ID = 0x1018
-PRODUCT_ID = 0x1006
+VENDOR_ID = 0x0922
+PRODUCT_ID = 0x8009
 
 print("Testing both interfaces with weight on scale NOW...")
 print("Make sure something is on the scale!")
